@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -7,376 +8,219 @@
 <title>𝐏 인증인 목록</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: #050505;
-    color: white;
-    font-family: Arial, sans-serif;
-    overflow-x: hidden;
-    min-height: 100vh;
-    transition: background .4s, color .4s;
-}
-
-/* 밤하늘 배경 */
-.background {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background:
-      radial-gradient(ellipse at 50% 0%, #242424 0%, transparent 55%),
-      linear-gradient(180deg, #080808, #000000);
-    transition: background .4s;
-}
-
-.stars {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: -1;
-    background-image:
-      radial-gradient(1px 1px at 10% 20%, #ffffff88 99%, transparent),
-      radial-gradient(1px 1px at 80% 30%, #ffffff66 99%, transparent),
-      radial-gradient(2px 2px at 50% 70%, #ffffff55 99%, transparent),
-      radial-gradient(1px 1px at 25% 85%, #ffffff77 99%, transparent),
-      radial-gradient(1px 1px at 90% 90%, #ffffff66 99%, transparent);
-    transition: opacity .4s;
-}
-
-/* 상단 */
-header {
-    padding: 25px 24px;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    background: #050505aa;
-    border-bottom: 1px solid #ffffff12;
-    transition: background .4s, border .4s;
-}
-
-.header-inner {
-    max-width: 1100px;
-    margin: auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-header h1 {
-    font-size: 23px;
-    letter-spacing: -1px;
-}
-
-.moon {
-    font-size: 24px;
-    cursor: pointer;
-    user-select: none;
-    transition: transform .3s, color .4s;
-}
-
-.moon:active {
-    transform: rotate(30deg) scale(.85);
-}
-
-/* 소개 */
-.hero {
-    min-height: 65vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 40px 20px;
-}
-
-.hero h2 {
-    font-size: clamp(38px, 8vw, 68px);
-    letter-spacing: -3px;
-    margin-bottom: 18px;
-}
-
-.hero p {
-    color: #888;
-    font-size: 14px;
-    transition: color .4s;
-}
-
-.scroll {
-    margin-top: 55px;
-    color: #777;
-    font-size: 12px;
-    animation: float 2s infinite ease-in-out;
-}
-
-@keyframes float {
-    50% { transform: translateY(8px); }
-}
-
-/* 목록 */
-.section {
-    max-width: 1100px;
-    margin: auto;
-    padding: 40px 22px 120px;
-}
-
-.section h2 {
-    font-size: 22px;
-    margin-bottom: 25px;
-}
-
-.member-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
-}
-
-.card {
-    min-height: 160px;
-    padding: 23px;
-    border-radius: 19px;
-    border: 1px solid #ffffff20;
-    background: #ffffff09;
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    transition: background .4s, border .4s,
-                color .4s, opacity .6s, transform .4s;
-    opacity: 0;
-    transform: translateY(35px);
-}
-
-.card.show {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.card:hover {
-    background: #ffffff13;
-    border-color: #ffffff55;
-    transform: translateY(-5px);
-}
-
-.avatar {
-    width: 43px;
-    height: 43px;
-    border-radius: 50%;
-    background: #ffffff16;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 19px;
-    margin-bottom: 17px;
-    transition: background .4s;
-}
-
-.card h3 {
-    font-size: 16px;
-    margin-bottom: 8px;
-}
-
-.card p {
-    font-size: 12px;
-    color: #999;
-    transition: color .4s;
-}
-
-footer {
-    padding: 35px;
-    text-align: center;
-    color: #666;
-    border-top: 1px solid #ffffff15;
-    font-size: 12px;
-    transition: color .4s, border .4s;
-}
-
-/* 화이트 모드 */
-body.light {
-    background: #f5f5f5;
-    color: #111;
-}
-
-body.light .background {
-    background:
-      radial-gradient(ellipse at 50% 0%, #ffffff 0%, transparent 70%),
-      #f5f5f5;
-}
-
-body.light .stars {
-    opacity: 0;
-}
-
-body.light header {
-    background: #ffffffbb;
-    border-bottom-color: #00000015;
-}
-
-body.light .hero p,
-body.light .scroll {
-    color: #777;
-}
-
-body.light .card {
-    background: #ffffff99;
-    border-color: #00000018;
-}
-
-body.light .card:hover {
-    background: #ffffff;
-    border-color: #00000044;
-}
-
-body.light .avatar {
-    background: #0000000c;
-}
-
-body.light .card p,
-body.light footer {
-    color: #777;
-}
-
-body.light footer {
-    border-top-color: #00000018;
-}
-
-body.light .moon {
-    color: #111;
-}
-
-/* 모바일 */
-@media (min-width: 700px) {
-    .member-list {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-@media (max-width: 380px) {
-    .member-list {
-        grid-template-columns: 1fr;
-    }
-}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#050505;color:white;font-family:Arial,sans-serif;overflow-x:hidden;min-height:100vh;transition:background .4s,color .4s}
+.background{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 0%,#242424 0%,transparent 55%),linear-gradient(180deg,#080808,#000);transition:background .4s}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(1px 1px at 10% 20%,#ffffff88 99%,transparent),radial-gradient(1px 1px at 80% 30%,#ffffff66 99%,transparent),radial-gradient(2px 2px at 50% 70%,#ffffff55 99%,transparent),radial-gradient(1px 1px at 25% 85%,#ffffff77 99%,transparent),radial-gradient(1px 1px at 90% 90%,#ffffff66 99%,transparent)}
+header{padding:25px 24px;position:sticky;top:0;z-index:10;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:#050505aa;border-bottom:1px solid #ffffff12;transition:background .4s,border .4s}
+.header-inner{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:23px;letter-spacing:-1px}
+.moon{font-size:24px;cursor:pointer;user-select:none;transition:transform .3s,color .4s}
+.moon:active{transform:rotate(30deg) scale(.85)}
+.hero{min-height:65vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px}
+.hero h2{font-size:clamp(38px,8vw,68px);letter-spacing:-3px;margin-bottom:18px}
+.hero p{color:#888;font-size:14px}
+.scroll{margin-top:55px;color:#777;font-size:12px;animation:float 2s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(8px)}}
+.section{max-width:1100px;margin:auto;padding:40px 22px 120px}
+.section h2{font-size:22px;margin-bottom:25px}
+.member-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{min-height:115px;padding:18px;border-radius:19px;border:1px solid #ffffff20;background:#ffffff09;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:background .4s,border .4s,color .4s,opacity .6s,transform .4s;text-decoration:none;color:inherit;display:flex;align-items:center;gap:15px;opacity:0;transform:translateY(35px)}
+.card.show{opacity:1;transform:translateY(0)}
+.card:hover{background:#ffffff13;border-color:#ffffff55;transform:translateY(-5px)}
+.avatar{width:53px;height:53px;flex-shrink:0;border-radius:50%;background:#ffffff16;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:21px}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.member-info{min-width:0}
+.card h3{font-size:16px;margin-bottom:8px;overflow-wrap:anywhere}
+.card p{font-size:12px;color:#999;overflow-wrap:anywhere}
+.empty,.loading,.load-error{grid-column:1/-1;text-align:center;color:#999;padding:35px 10px;font-size:13px}
+.retry{margin-top:15px;border:1px solid #777;border-radius:10px;padding:10px 18px;color:inherit;background:transparent}
+footer{padding:35px;text-align:center;color:#666;border-top:1px solid #ffffff15;font-size:12px}
+body.light{background:#f5f5f5;color:#111}
+body.light .background{background:radial-gradient(ellipse at 50% 0%,#fff 0%,transparent 70%),#f5f5f5}
+body.light .stars{opacity:0}
+body.light header{background:#ffffffbb;border-bottom-color:#00000015}
+body.light .hero p,body.light .scroll{color:#777}
+body.light .card{background:#ffffff99;border-color:#00000018}
+body.light .card:hover{background:#fff;border-color:#00000044}
+body.light .avatar{background:#0000000c}
+body.light .card p,body.light footer{color:#777}
+body.light footer{border-top-color:#00000018}
+body.light .moon{color:#111}
+@media(min-width:700px){.member-list{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:380px){.member-list{grid-template-columns:1fr}}
 </style>
 </head>
 
 <body>
-
 <div class="background"></div>
 <div class="stars"></div>
 
 <header>
-    <div class="header-inner">
-        <h1>𝐏 인증인 목록</h1>
-        <span class="moon" id="themeToggle"
-              role="button" tabindex="0"
-              aria-label="테마 변경">☾</span>
-    </div>
+  <div class="header-inner">
+    <h1>𝐏 인증인 목록</h1>
+    <span class="moon" id="themeToggle" role="button" tabindex="0" aria-label="테마 변경">☾</span>
+  </div>
 </header>
 
 <section class="hero">
-    <h2>𝐏 인증인 목록</h2>
-    <p>인증된 사용자들을 확인할 수 있습니다.</p>
-    <div class="scroll">아래로 스크롤 ↓</div>
+  <h2>𝐏 인증인 목록</h2>
+  <p>인증된 사용자들을 확인할 수 있습니다.</p>
+  <div class="scroll">아래로 스크롤 ↓</div>
 </section>
 
 <section class="section">
-    <h2>인증인</h2>
-
-    <div class="member-list">
-
-        <div class="card">
-            <div class="avatar">✦</div>
-            <h3>인증인 01</h3>
-            <p>인증 완료</p>
-        </div>
-
-        <div class="card">
-            <div class="avatar">✦</div>
-            <h3>인증인 02</h3>
-            <p>인증 완료</p>
-        </div>
-
-        <div class="card">
-            <div class="avatar">✦</div>
-            <h3>인증인 03</h3>
-            <p>인증 완료</p>
-        </div>
-
-        <div class="card">
-            <div class="avatar">✦</div>
-            <h3>인증인 04</h3>
-            <p>인증 완료</p>
-        </div>
-
-        <div class="card">
-            <div class="avatar">✦</div>
-            <h3>인증인 05</h3>
-            <p>인증 완료</p>
-        </div>
-
-        <div class="card">
-            <div class="avatar">✦</div>
-            <h3>인증인 06</h3>
-            <p>인증 완료</p>
-        </div>
-
-    </div>
+  <h2>인증인</h2>
+  <div class="member-list" id="memberList">
+    <div class="loading">인증인 목록을 불러오는 중...</div>
+  </div>
 </section>
 
-<footer>
-    𝐏 인증인 목록
-</footer>
+<footer>𝐏 인증인 목록</footer>
 
 <script>
-/* 스크롤 등장 애니메이션 */
-const cards = document.querySelectorAll('.card');
+const API = "https://p-auth-api.yaong4730.workers.dev";
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-            const index = [...cards].indexOf(entry.target);
+const list = document.getElementById("memberList");
 
-            setTimeout(() => {
-                entry.target.classList.add('show');
-            }, (index % 3) * 130);
+function revealCards() {
+  const cards = list.querySelectorAll(".card");
 
-            observer.unobserve(entry.target);
-        }
+  if (!("IntersectionObserver" in window)) {
+    cards.forEach(card => card.classList.add("show"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
     });
-}, {
-    threshold: 0.12
-});
+  }, { threshold: 0.12 });
 
-cards.forEach(card => observer.observe(card));
-
-/* 다크 / 화이트 모드 */
-const themeToggle = document.getElementById('themeToggle');
-
-function toggleTheme() {
-    const isLight = document.body.classList.toggle('light');
-
-    themeToggle.textContent = isLight ? '☀' : '☾';
-
-    document.querySelector('meta[name="theme-color"]')
-        .setAttribute('content', isLight ? '#f5f5f5' : '#050505');
+  cards.forEach(card => observer.observe(card));
 }
 
-themeToggle.addEventListener('click', toggleTheme);
+function makeCard(member) {
+  const card = document.createElement("a");
+  card.className = "card";
+  card.href = member.profile;
+  card.target = "_blank";
+  card.rel = "noopener noreferrer";
 
-themeToggle.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        toggleTheme();
+  const avatar = document.createElement("div");
+  avatar.className = "avatar";
+
+  if (member.avatar) {
+    const img = document.createElement("img");
+    img.src = member.avatar;
+    img.alt = "";
+    img.loading = "lazy";
+    img.onerror = () => {
+      img.remove();
+      avatar.textContent = "✦";
+    };
+    avatar.appendChild(img);
+  } else {
+    avatar.textContent = "✦";
+  }
+
+  const info = document.createElement("div");
+  info.className = "member-info";
+
+  const name = document.createElement("h3");
+  name.textContent = member.nickname || "이름 없음";
+
+  const status = document.createElement("p");
+  status.textContent = "인증 완료";
+
+  info.append(name, status);
+  card.append(avatar, info);
+
+  return card;
+}
+
+async function loadMembers() {
+  list.replaceChildren();
+
+  const loading = document.createElement("div");
+  loading.className = "loading";
+  loading.textContent = "인증인 목록을 불러오는 중...";
+  list.appendChild(loading);
+
+  try {
+    const response = await fetch(API + "/members", {
+      method: "GET",
+      cache: "no-store"
+    });
+
+    if (!response.ok) throw new Error("서버 응답 오류");
+
+    const data = await response.json();
+    const members = Array.isArray(data.members) ? data.members : [];
+
+    list.replaceChildren();
+
+    if (members.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "아직 등록된 인증인이 없습니다.";
+      list.appendChild(empty);
+      return;
     }
-});
-</script>
 
+    members.forEach(member => {
+      list.appendChild(makeCard(member));
+    });
+
+    revealCards();
+  } catch (error) {
+    list.replaceChildren();
+
+    const errorBox = document.createElement("div");
+    errorBox.className = "load-error";
+    errorBox.textContent = "인증인 목록을 불러오지 못했습니다.";
+
+    const retry = document.createElement("button");
+    retry.className = "retry";
+    retry.textContent = "다시 시도";
+    retry.addEventListener("click", loadMembers);
+
+    errorBox.appendChild(document.createElement("br"));
+    errorBox.appendChild(retry);
+    list.appendChild(errorBox);
+  }
+}
+
+const themeToggle = document.getElementById("themeToggle");
+
+function toggleTheme() {
+  const isLight = document.body.classList.toggle("light");
+  themeToggle.textContent = isLight ? "☀" : "☾";
+  document.querySelector('meta[name="theme-color"]')
+    .setAttribute("content", isLight ? "#f5f5f5" : "#050505");
+  localStorage.setItem("p_auth_theme", isLight ? "light" : "dark");
+}
+
+if (localStorage.getItem("p_auth_theme") === "light") {
+  document.body.classList.add("light");
+  themeToggle.textContent = "☀";
+  document.querySelector('meta[name="theme-color"]')
+    .setAttribute("content", "#f5f5f5");
+}
+
+themeToggle.addEventListener("click", toggleTheme);
+themeToggle.addEventListener("keydown", event => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    toggleTheme();
+  }
+});
+
+loadMembers();
+</script>
 </body>
 </html>
